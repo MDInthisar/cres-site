@@ -119,7 +119,8 @@ const resourceDialogs: Record<string, ResourceDialog> = {
     title: "Student Admission List",
     description: "Select an available admission document to open or download it.",
     documents: [
-      { title: "ODL Student List", href: odlStudentListXlsx },
+      { title: "Details of the Admission: 2026-2027", isHeading: true },
+      { title: "AY 2027 - ODL Student List", href: odlStudentListXlsx },
       { title: "Details of the Admission: 2025-2026", isHeading: true },
       { title: "AY 2025", href: admissionAy2025Pdf },
       { title: "Details of the Admission: 2024-2025", isHeading: true },
