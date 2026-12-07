@@ -42,10 +42,29 @@ function FacultyProfilePage() {
     );
   }
 
+  const isGreen = course.theme === "green";
+  const accentTextClass = isGreen ? "text-[#2f6f4e]" : "text-[#3b6292]";
+  const accentHoverClass = isGreen ? "hover:text-[#2f6f4e]" : "hover:text-[#3b6292]";
+  const accentSoftClass = isGreen
+    ? "bg-[#2f6f4e]/10 text-[#2f6f4e]"
+    : "bg-[#3b6292]/10 text-[#3b6292]";
+
   return (
     <SiteLayout>
-      <main className="min-h-screen bg-[#f7f8f4] text-[#111111]">
-        <section className="bg-[#2f6f4e] text-white">
+      <main
+        className={
+          isGreen
+            ? "min-h-screen bg-[#f7f8f4] text-[#111111]"
+            : "min-h-screen bg-white text-[#111111]"
+        }
+      >
+        <section
+          className={
+            isGreen
+              ? "bg-[#2f6f4e] text-white"
+              : "bg-gradient-to-r from-[#3b6292] via-[#2d4f7d] to-[#24426c] text-white"
+          }
+        >
           <div className="mx-auto max-w-5xl px-5 py-8 sm:px-6 lg:px-8">
             <Link
               to={`/course-info/${encodeURIComponent(course.slug)}`}
@@ -80,30 +99,44 @@ function FacultyProfilePage() {
         <section className="mx-auto max-w-5xl px-5 py-8 sm:px-6 lg:px-8">
           <article className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
             <header className="border-b border-slate-100 p-5 sm:p-6">
-              <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#2f6f4e]">
+              <p className={`text-xs font-bold uppercase tracking-[0.14em] ${accentTextClass}`}>
                 Faculty Details
               </p>
               <h2 className="mt-1 text-xl font-bold">Academic & Professional Information</h2>
             </header>
 
             <dl className="divide-y divide-slate-100">
-              <DetailRow label="Designation" value={faculty.designation} />
+              <DetailRow
+                label="Designation"
+                value={faculty.designation}
+                accentTextClass={accentTextClass}
+              />
               {faculty.natureOfEmployment && (
-                <DetailRow label="Nature of Employment" value={faculty.natureOfEmployment} />
+                <DetailRow
+                  label="Nature of Employment"
+                  value={faculty.natureOfEmployment}
+                  accentTextClass={accentTextClass}
+                />
               )}
               {faculty.qualification && (
-                <DetailRow label="Qualification" value={faculty.qualification} />
+                <DetailRow
+                  label="Qualification"
+                  value={faculty.qualification}
+                  accentTextClass={accentTextClass}
+                />
               )}
               {faculty.phone && (
                 <div className="grid gap-2 px-5 py-4 sm:grid-cols-[200px_1fr] sm:gap-5 sm:px-6">
-                  <dt className="flex items-center gap-2 text-sm font-semibold text-[#2f6f4e]">
+                  <dt
+                    className={`flex items-center gap-2 text-sm font-semibold ${accentTextClass}`}
+                  >
                     <Phone className="size-4 text-[#d4af37]" />
                     Phone
                   </dt>
                   <dd>
                     <a
                       href={`tel:${faculty.phone.replace(/[^0-9+]/g, "")}`}
-                      className="text-sm hover:text-[#2f6f4e] hover:underline"
+                      className={`text-sm ${accentHoverClass} hover:underline`}
                     >
                       {faculty.phone}
                     </a>
@@ -112,14 +145,16 @@ function FacultyProfilePage() {
               )}
               {faculty.email && (
                 <div className="grid gap-2 px-5 py-4 sm:grid-cols-[200px_1fr] sm:gap-5 sm:px-6">
-                  <dt className="flex items-center gap-2 text-sm font-semibold text-[#2f6f4e]">
+                  <dt
+                    className={`flex items-center gap-2 text-sm font-semibold ${accentTextClass}`}
+                  >
                     <Mail className="size-4 text-[#d4af37]" />
                     Email ID
                   </dt>
                   <dd>
                     <a
                       href={`mailto:${faculty.email}`}
-                      className="break-all text-sm hover:text-[#2f6f4e] hover:underline"
+                      className={`break-all text-sm ${accentHoverClass} hover:underline`}
                     >
                       {faculty.email}
                     </a>
@@ -132,7 +167,7 @@ function FacultyProfilePage() {
           {faculty.detailedProfile && (
             <section className="mt-8">
               <div className="mb-4">
-                <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#2f6f4e]">
+                <p className={`text-xs font-bold uppercase tracking-[0.14em] ${accentTextClass}`}>
                   Full Curriculum Vitae
                 </p>
                 <h2 className="mt-1 text-2xl font-bold">Academic Profile & Contributions</h2>
@@ -155,7 +190,9 @@ function FacultyProfilePage() {
                       >
                         <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-bold marker:hidden sm:px-6">
                           <span>{title}</span>
-                          <span className="shrink-0 rounded-full bg-[#2f6f4e]/10 px-2.5 py-1 text-xs font-semibold text-[#2f6f4e]">
+                          <span
+                            className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold ${accentSoftClass}`}
+                          >
                             {entries.length}
                           </span>
                         </summary>
@@ -179,7 +216,7 @@ function FacultyProfilePage() {
 
           <Link
             to={`/course-info/${encodeURIComponent(course.slug)}`}
-            className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#2f6f4e] hover:underline"
+            className={`mt-5 inline-flex items-center gap-2 text-sm font-semibold ${accentTextClass} hover:underline`}
           >
             <BookOpen className="size-4" />
             View {course.name} programme information
@@ -191,10 +228,18 @@ function FacultyProfilePage() {
   );
 }
 
-function DetailRow({ label, value }: { label: string; value: string }) {
+function DetailRow({
+  label,
+  value,
+  accentTextClass,
+}: {
+  label: string;
+  value: string;
+  accentTextClass: string;
+}) {
   return (
     <div className="grid gap-2 px-5 py-4 sm:grid-cols-[200px_1fr] sm:gap-5 sm:px-6">
-      <dt className="text-sm font-semibold text-[#2f6f4e]">{label}</dt>
+      <dt className={`text-sm font-semibold ${accentTextClass}`}>{label}</dt>
       <dd className="text-sm text-slate-800">{value}</dd>
     </div>
   );

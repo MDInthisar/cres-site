@@ -517,7 +517,7 @@ export function ProgrammePageTemplate({
   const [showBrochureForm, setShowBrochureForm] = useState(false);
   const { pathname } = useLocation();
   const heroStyles = getHeroStyles(variant);
-  const navigationStyles = getNavigationStyles(variant, density);
+  const navigationStyles = getNavigationStyles(layout === "generic" ? "generic" : variant, density);
   const actionStyles = getActionStyles(variant, density);
   const ctaStyles = getCtaStyles(variant);
   const normalizedPathname = pathname.replace(/\/$/, "") || "/";

@@ -48,12 +48,18 @@ function CourseOverviewPage() {
     );
   }
 
+  const isBlue = course.theme === "blue";
+  const accentTextClass = isBlue ? "text-[#3b6292]" : "text-[#0d5c45]";
+  const accentSoftClass = isBlue
+    ? "bg-[#3b6292]/10 text-[#3b6292]"
+    : "bg-[#0d5c45]/10 text-[#0d5c45]";
+
   return (
     <ProgrammePageTemplate {...getGenericProgrammePageConfig(course)}>
       <section id="overview" className="mx-auto max-w-7xl px-5 py-8 sm:px-6 lg:px-8">
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#0d5c45]">
+            <p className={`text-xs font-bold uppercase tracking-[0.16em] ${accentTextClass}`}>
               Programme
             </p>
             <h2 className="mt-2 text-xl font-bold">{course.fullName}</h2>
@@ -62,7 +68,7 @@ function CourseOverviewPage() {
             </p>
           </div>
           <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#0d5c45]">
+            <p className={`text-xs font-bold uppercase tracking-[0.16em] ${accentTextClass}`}>
               Eligibility
             </p>
             <p className="mt-2 leading-7 text-slate-700">{course.eligibility}</p>
@@ -78,12 +84,16 @@ function CourseOverviewPage() {
               section={id}
               className="group rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
             >
-              <span className="flex size-10 items-center justify-center rounded-xl bg-[#0d5c45]/10 text-[#0d5c45]">
+              <span
+                className={`flex size-10 items-center justify-center rounded-xl ${accentSoftClass}`}
+              >
                 <Icon className="size-5" />
               </span>
               <h3 className="mt-4 text-lg font-bold">{title}</h3>
               <p className="mt-1 text-sm leading-6 text-slate-600">{description}</p>
-              <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#0d5c45]">
+              <span
+                className={`mt-4 inline-flex items-center gap-2 text-sm font-semibold ${accentTextClass}`}
+              >
                 View details
                 <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
               </span>

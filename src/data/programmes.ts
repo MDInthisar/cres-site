@@ -308,10 +308,14 @@ export type ProgrammeListing = Pick<
 type PageConfig = ProgrammePageConfig;
 
 export function getGenericProgrammePageConfig(course: CourseInfo): PageConfig {
+  const isBlue = course.theme === "blue";
+
   return {
-    variant: "generic",
+    variant: isBlue ? "blue" : "generic",
     layout: "generic",
-    mainClassName: "min-h-screen bg-[#f7f8f4] text-[#111111]",
+    mainClassName: isBlue
+      ? "min-h-screen bg-white text-[#111111]"
+      : "min-h-screen bg-[#f7f8f4] text-[#111111]",
     hero: {
       backIcon: { name: "ArrowLeft", className: "size-4" },
       badgeIcon: { name: "GraduationCap", className: "size-4" },
@@ -330,7 +334,7 @@ export function getGenericProgrammePageConfig(course: CourseInfo): PageConfig {
         icon: { name: "BookOpen", className: "size-5" },
         title: "Overview",
         description: "Programme overview",
-        iconClassName: sharedNavIconClass,
+        iconClassName: isBlue ? blueNavIconClass : sharedNavIconClass,
       },
       {
         destination: {
@@ -367,7 +371,7 @@ export function getGenericProgrammePageConfig(course: CourseInfo): PageConfig {
         },
         icon: { name: "FileText", className: "size-5" },
         title: "Eligibility & Fee",
-        iconClassName: "bg-[#0d5c45]/10 text-[#0d5c45]",
+        iconClassName: isBlue ? blueNavIconClass : sharedNavIconClass,
       },
       {
         destination: { type: "route", to: "/admission" },

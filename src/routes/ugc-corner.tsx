@@ -25,6 +25,7 @@ import admissionAy2025Pdf from "@/assets/AY 2025.pdf";
 import admissionCy2022Pdf from "@/assets/CY 2022.pdf";
 import admissionCy2023Pdf from "@/assets/CY 2023.pdf";
 import admissionAy2021Cy2022Pdf from "@/assets/AY 2021 & CY 2022.pdf";
+import odlStudentListXlsx from "@/assets/ODL student list.xlsx?url";
 import publicNoticeMarch19Pdf from "@/assets/Public Notice March 19 2024.pdf";
 import publicNoticeAugust19Pdf from "@/assets/Public Notice August 19 2024.pdf";
 import publicNoticeMarch20Pdf from "@/assets/Public Notice March 20 2023.pdf";
@@ -116,8 +117,9 @@ const resourceDialogs: Record<string, ResourceDialog> = {
   },
   "admission-list": {
     title: "Student Admission List",
-    description: "Select an available admission document to open its PDF.",
+    description: "Select an available admission document to open or download it.",
     documents: [
+      { title: "ODL Student List", href: odlStudentListXlsx },
       { title: "Details of the Admission: 2025-2026", isHeading: true },
       { title: "AY 2025", href: admissionAy2025Pdf },
       { title: "Details of the Admission: 2024-2025", isHeading: true },
