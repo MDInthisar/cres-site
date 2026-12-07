@@ -185,7 +185,7 @@ export function HeroDE() {
 
           {/* =================================================
               ADMISSIONS OPEN
-          ================================================== 
+          ================================================== */}
 
           <div className="mb-5 flex w-full justify-center">
 
@@ -212,11 +212,11 @@ export function HeroDE() {
                 gap-2.5
                 rounded-full
                 border
-                border-[#D4AF37]/40
-                bg-[#D4AF37]
+                border-[#B8860B]/40
+                bg-[#00008B]
                 px-5
                 py-2.5
-                shadow-[0_8px_25px_rgba(212,175,55,0.28)]
+                shadow-[0_8px_25px_rgba(184,134,11,0.32)]
               "
             >
 
@@ -254,7 +254,7 @@ export function HeroDE() {
 
             </motion.div>
 
-          </div>*/}
+          </div>
 
           {/* =================================================
               MAIN HEADING
@@ -606,13 +606,12 @@ export function HeroDE() {
                       font-bold
                       uppercase
                       tracking-[0.20em]
-                      text-[#B08A24]
+                      text-[#B8860B]
                       max-[380px]:text-[10px]
                       max-[380px]:tracking-[0.12em]
                       sm:text-base
                     "
                   >
-                    Crescent Distance Education
                   </p>
 
                   <h2
